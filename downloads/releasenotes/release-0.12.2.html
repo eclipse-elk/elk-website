@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" type="image/svg+xml" href="img/elk_fav.svg">
+
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://www.eclipse.org/elk/css/elk.css">
+    <link rel="stylesheet" href="https://www.eclipse.org/elk/css/prism.css">
+
+    <title>0.12.2 (ELK)</title>
+
+    
+    
+  </head>
+  <body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <a class="navbar-brand" href="https://www.eclipse.org/elk/">
+    <img src="img/elk_small_light.svg" height="30" class="d-inline-block align-top mr-1" alt="">
+    Eclipse Layout Kernel&trade;
+  </a>
+  <div class="collapse navbar-collapse" id="navbarCollapse">
+    <ul class="navbar-nav mr-auto">
+
+      
+      
+        
+        <li class="nav-item active">
+          <a class="nav-link" href="../../downloads.html">Downloads <span class="sr-only">(current)</span></a>
+        </li>
+      
+        
+        <li class="nav-item">
+          <a class="nav-link" href="../../gettingstarted.html">Getting Started</a>
+        </li>
+      
+        
+        <li class="nav-item">
+          <a class="nav-link" href="../../documentation.html">Documentation</a>
+        </li>
+      
+        
+        <li class="nav-item">
+          <a class="nav-link" href="../../reference.html">Reference</a>
+        </li>
+      
+        
+        <li class="nav-item">
+          <a class="nav-link" href="../../support.html">Support</a>
+        </li>
+      
+        
+        <li class="nav-item">
+          <a class="nav-link" href="../../blog.html">Blog Posts</a>
+        </li>
+      
+
+      <li class="nav-item">
+        <a class="nav-link" href="https://github.com/eclipse-elk/elk">GitHub</a>
+      </li>
+
+    </ul>
+  </div>
+</nav>
+
+
+<div class="container px-3 py-5">
+
+
+<div class="row">
+  <div class="col-sm-9">
+    <h1>0.12.2</h1>
+
+    <ul>
+<li><a href="https://projects.eclipse.org/projects/modeling.elk/releases/0.12.2">Release log</a></li>
+<li><a href="https://download.eclipse.org/elk/updates/releases/0.12.2/elk-0.12.2-docs.zip">Documentation</a></li>
+<li><a href="https://download.eclipse.org/elk/updates/releases/0.12.2/">Update site</a></li>
+<li><a href="https://download.eclipse.org/elk/updates/releases/0.12.2/elk-0.12.2.zip">Zipped update site</a> (for offline use)</li>
+<li><a href="https://repo.maven.apache.org/maven2/org/eclipse/elk/">Maven central</a> (for building pure Java projects that use ELK)</li>
+</ul>
+<h2 id="details">Details</h2>
+<p>This release is a minor patch containing some bugfixes as well as some cleanup and upgrades under the hood. See GitHub for the full <a href="https://github.com/eclipse-elk/elk/milestone/26?closed=1">list of resolved issues</a>.</p>
+<h3 id="bugfixes">Bugfixes</h3>
+<ul>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1204">#1204</a>, <a href="https://github.com/eclipse-elk/elk/pull/1234">#1234</a>: Layer and position IDs should now be returned in the JSON result, when enabling generatePositionAndLayerIds.</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1211">#1211</a>, <a href="https://github.com/eclipse-elk/elk/pull/1242">#1242</a>: Shift coincident SPOrE node centres with a seeded random generator</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1214">#1214</a>, <a href="https://github.com/eclipse-elk/elk/pull/1215">#1215</a>: rectpacking: Handle more than two equal candidates in the area approximation</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1236">#1236</a>, <a href="https://github.com/eclipse-elk/elk/pull/1237">#1237</a>: Keep the interactive rectpacking tie order with a consistent comparator</li>
+<li><a href="https://github.com/eclipse-elk/elk/pull/1216">#1216</a>, <a href="https://github.com/eclipse-elk/elk/pull/1217">#1217</a>: Fixes to EndLabelSorter</li>
+<li><a href="https://github.com/eclipse-elk/elk/pull/1213">#1213</a>: Drop a repeated assignment in InLayerConstraintProcessorTest</li>
+<li><a href="https://github.com/eclipse-elk/elk/pull/1210">#1210</a>: Read the port influence when choosing the model-order crossing counter</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1218">#1218</a>, <a href="https://github.com/eclipse-elk/elk/pull/1219">#1219</a>: Refuse BF/DF model order layerings with edges that do not point forward</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1220">#1220</a>, <a href="https://github.com/eclipse-elk/elk/pull/1221">#1221</a>: Ignore in-layer constraints whose target is not in the node&rsquo;s layer</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1222">#1222</a>, <a href="https://github.com/eclipse-elk/elk/pull/1223">#1223</a>, <a href="https://github.com/eclipse-elk/elk/issues/1079">#1079</a>, <a href="https://github.com/eclipse-elk/elk/pull/1245">#1245</a>: Fixes to graph wrapping. Graph wrapping can now handle when there are edges with labels on them</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1228">#1228</a>, <a href="https://github.com/eclipse-elk/elk/pull/1229">#1229</a>: Keep the edges of spline hyperedge segments in a deterministic order</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1224">#1224</a>, <a href="https://github.com/eclipse-elk/elk/pull/1225">#1225</a>: Read the rightmost port&rsquo;s side for four-sided self loop labels</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1232">#1232</a>, <a href="https://github.com/eclipse-elk/elk/pull/1233">#1233</a>: Fix inside self-loop label coordinates</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1226">#1226</a>, <a href="https://github.com/eclipse-elk/elk/pull/1227">#1227</a>: Let PortRestorer split self loop ports at the first non-negative flow</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1230">#1230</a>, <a href="https://github.com/eclipse-elk/elk/pull/1231">#1231</a>: Fix fixed port order for inside self-loops in compound layouts</li>
+<li><a href="https://github.com/eclipse-elk/elk/issues/1246">#1246</a>, <a href="https://github.com/eclipse-elk/elk/pull/1247">#1247</a>: Report all overlaps of a node inserted into the overlap scanline</li>
+</ul>
+<p>Special thanks to the contributors who made this release possible:</p>
+<ul>
+<li>@sseely</li>
+<li>@ilandikov</li>
+<li>@adityaanikam</li>
+<li>@trackoor</li>
+<li>@dannote</li>
+<li>@imbacile</li>
+</ul>
+
+  </div>
+
+  <div class="secnav col-sm-3">
+  <ul>
+    
+    
+      
+        
+
+
+
+
+  
+  <a href="../../downloads/releasenotes.html">
+    <li class="navlevel-1">
+      Releases
+    </li>
+  </a>
+  
+    
+    
+
+
+
+
+  
+  <a href="../../downloads/releasenotes/release-0.12.2.html">
+    <li class="navlevel-2 active">
+      0.12.2
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.12.1.html">
+    <li class="navlevel-2">
+      0.12.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.12.0.html">
+    <li class="navlevel-2">
+      0.12.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.11.0.html">
+    <li class="navlevel-2">
+      0.11.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.10.0.html">
+    <li class="navlevel-2">
+      0.10.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.9.1.html">
+    <li class="navlevel-2">
+      0.9.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.9.0.html">
+    <li class="navlevel-2">
+      0.9.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.8.1.html">
+    <li class="navlevel-2">
+      0.8.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.8.0.html">
+    <li class="navlevel-2">
+      0.8.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.7.1.html">
+    <li class="navlevel-2">
+      0.7.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.7.0.html">
+    <li class="navlevel-2">
+      0.7.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.6.1.html">
+    <li class="navlevel-2">
+      0.6.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.6.0.html">
+    <li class="navlevel-2">
+      0.6.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.5.0.html">
+    <li class="navlevel-2">
+      0.5.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.4.1.html">
+    <li class="navlevel-2">
+      0.4.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.4.0.html">
+    <li class="navlevel-2">
+      0.4.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.3.0.html">
+    <li class="navlevel-2">
+      0.3.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.2.3.html">
+    <li class="navlevel-2">
+      0.2.3
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.2.2.html">
+    <li class="navlevel-2">
+      0.2.2
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.2.1.html">
+    <li class="navlevel-2">
+      0.2.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.2.0.html">
+    <li class="navlevel-2">
+      0.2.0
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.1.1.html">
+    <li class="navlevel-2">
+      0.1.1
+    </li>
+  </a>
+  
+
+  
+  <a href="../../downloads/releasenotes/release-0.1.0.html">
+    <li class="navlevel-2">
+      0.1.0
+    </li>
+  </a>
+  
+
+
+  
+
+
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </ul>
+
+  <div class="incubation-egg">
+    <a href="https://www.eclipse.org/projects/what-is-incubation.php">
+      <img src="https://www.eclipse.org/images/egg-incubation.png" alt="Incubation" />
+    </a>
+  </div>
+</div>
+
+</div>
+
+    </div>
+    <footer role="contentinfo" class="footer">
+      <div class="container">
+        <div class="row">
+            <div class="col">
+              <span class="hidden-print">
+                <a href="https://www.eclipse.org"><img class="logo-eclipse-white img-responsive" alt="logo" src="../../img/eclipse_foundation_logo.svg"/></a>
+              </span>
+            </div>
+            <div class="col">
+              
+            </div>
+          </div>
+        <div class="row">
+          <div class="col hidden-print">
+            <a href="http://www.eclipse.org/">Eclipse Foundation</a><br/>
+            <a href="http://www.eclipse.org/legal/privacy.php">Privacy Policy</a><br/>
+            <a href="http://www.eclipse.org/legal/termsofuse.php">Website Terms of Use</a><br/>
+            <a href="http://www.eclipse.org/legal/copyright.php">Copyright Agent</a><br/>
+            <a href="http://www.eclipse.org/legal">Legal</a>
+          </div>
+          <div class="col">
+              <p class="copyright-text">Copyright &copy; Eclipse Foundation, Inc. All Rights Reserved.</p>
+          </div>
+        </div>
+      </div>
+
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.1.1.slim.min.js" integrity="sha384-A7FZj7v+d/sdmMqp/nOQwliLvUsJfDHW+k9Omg/a/EheAdgtzNs3hpfag6Ed950n" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js" integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="https://www.eclipse.org/elk/js/prism.js"></script>
+
+    
+    <script>$(function() { $('table').addClass('table'); })</script>
+  </body>
+</html>
